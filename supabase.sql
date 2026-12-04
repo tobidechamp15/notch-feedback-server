@@ -15,3 +15,8 @@ create index if not exists feedback_at_idx on public.feedback (at);
 -- Row Level Security on with no policies: the public (anon) key can neither read nor write.
 -- Only the feedback server, which uses the service_role key, can.
 alter table public.feedback enable row level security;
+
+-- Let the server's service_role key use the table through the Data API
+-- (needed when "Grant API access to new tables automatically" is off). anon and authenticated get nothing.
+grant select, insert on table public.feedback to service_role;
+revoke all on table public.feedback from anon, authenticated;
