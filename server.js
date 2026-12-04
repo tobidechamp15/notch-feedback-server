@@ -38,7 +38,14 @@ const fromRow = (r) => ({ id: r.id, at: r.at, sentAt: r.sent_at, rating: r.ratin
 async function supabase(pathAndQuery, init = {}) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${pathAndQuery}`, {
     ...init,
-    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', ...init.headers },
+    // Older projects use a service_role JWT (also sent as a Bearer token); newer ones a secret key (sb_secret_...),
+    // which goes in the apikey header only.
+    headers: {
+      apikey: SUPABASE_KEY,
+      ...(SUPABASE_KEY.startsWith('eyJ') ? { Authorization: `Bearer ${SUPABASE_KEY}` } : {}),
+      'Content-Type': 'application/json',
+      ...init.headers,
+    },
     signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) throw new Error(`Supabase ${res.status}: ${(await res.text()).slice(0, 200)}`);

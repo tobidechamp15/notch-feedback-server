@@ -10,7 +10,7 @@ Collects the ratings and notes people send from the Notch app. Node 18+, no depe
 ## Hosting on Render with Supabase
 
 1. In Supabase, create a project. Open **SQL Editor** → **New query**, paste in `supabase.sql` and click **Run**.
-2. In Supabase, open **Project Settings** → **API**. Copy the **Project URL** and the **service_role** key.
+2. In Supabase, open **Project Settings** → **API**. Copy the **Project URL** and a **secret key** (`sb_secret_…`, under API Keys) or the legacy **service_role** key.
    Keep the key secret; it never goes into the app.
 3. In Render, choose **New** → **Blueprint**, pick this repository, then paste in `SUPABASE_URL` and
    `SUPABASE_SERVICE_ROLE_KEY` when Render asks for them.
