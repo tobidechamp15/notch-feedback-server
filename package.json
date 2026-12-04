@@ -1,0 +1,9 @@
+{
+  "name": "notch-feedback-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Collects feedback sent from the Notch app",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js" }
+}

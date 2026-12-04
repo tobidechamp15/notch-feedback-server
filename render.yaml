@@ -1,0 +1,18 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: notch-feedback
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ADMIN_TOKEN
+        generateValue: true   # Render makes a random secret; copy it from the Environment tab
+      - key: SUPABASE_URL
+        sync: false           # Render asks for it when you create the Blueprint
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
